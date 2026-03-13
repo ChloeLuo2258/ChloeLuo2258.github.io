@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CL's Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8BA8B7;
+            --primary-light: #B8CCD4;
+            --primary-dark: #6A8A96;
+            --bg: #E8EEF0;
+            --card-bg: #F5F9FA;
+            --text: #2C3E44;
+            --text-light: #5A6B72;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 48px;
+            color: white;
+            box-shadow: 0 8px 30px rgba(139, 168, 183, 0.3);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .tagline {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid var(--primary-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(139, 168, 183, 0.2);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        .interest-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid var(--primary-light);
+            text-align: center;
+        }
+
+        .interest-section h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .interest-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .interest-section p {
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="avatar">CL</div>
+            <h1>CL</h1>
+            <p class="tagline">北京RDFZ ICC 在读</p>
+        </header>
+
+        <div class="info-grid">
+            <div class="card">
+                <h3>年级</h3>
+                <p>高二</p>
+            </div>
+            <div class="card">
+                <h3>学术体系</h3>
+                <p>ALEVEL</p>
+            </div>
+            <div class="card">
+                <h3>学校</h3>
+                <p>北京RDFZ ICC</p>
+            </div>
+        </div>
+
+        <div class="interest-section">
+            <div class="interest-icon">🏥</div>
+            <h2>医学兴趣</h2>
+            <p>对医学领域充满热情，正在探索人体科学的奥秘</p>
+        </div>
+
+        <div class="footer">
+            <p>欢迎来到我的个人主页</p>
+        </div>
+    </div>
+</body>
+</html>
