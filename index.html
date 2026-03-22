@@ -12,27 +12,211 @@
         }
 
         :root {
-            --primary: #8BA8B7;
-            --primary-light: #B8CCD4;
-            --primary-dark: #6A8A96;
-            --bg: #E8EEF0;
-            --card-bg: #F5F9FA;
-            --text: #2C3E44;
-            --text-light: #5A6B72;
+            --primary: #8B7CB8;
+            --primary-light: #B8A8D4;
+            --primary-dark: #6A5B96;
+            --accent: #7EB8C9;
+            --accent-purple: #9B7EB8;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text: #2D2D3A;
+            --text-light: #5A5A72;
         }
 
         body {
-            font-family: 'Segoe UI', 'PingFang SC', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'SF Pro Display', 'Segoe UI', 'PingFang SC', sans-serif;
             min-height: 100vh;
             line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--text);
+        }
+
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #1f1b3d 50%, #2d1f3d 75%, #1a1a2e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            z-index: -3;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -2;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(139, 124, 184, 0.5) 0%, rgba(184, 139, 207, 0.3) 40%, transparent 70%);
+            top: -120px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(126, 184, 201, 0.45) 0%, rgba(100, 180, 200, 0.25) 40%, transparent 70%);
+            bottom: -80px;
+            right: -80px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(155, 126, 184, 0.4) 0%, rgba(180, 100, 160, 0.25) 40%, transparent 70%);
+            top: 40%;
+            left: 60%;
+            animation-delay: -10s;
+        }
+
+        .orb-4 {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 180, 130, 0.3) 0%, rgba(200, 150, 120, 0.2) 40%, transparent 70%);
+            top: 20%;
+            right: 10%;
+            animation-delay: -7s;
+        }
+
+        .orb-5 {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(130, 200, 180, 0.35) 0%, rgba(100, 180, 160, 0.2) 40%, transparent 70%);
+            bottom: 30%;
+            left: 5%;
+            animation-delay: -12s;
+        }
+
+        .orb-6 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(180, 140, 200, 0.35) 0%, rgba(160, 120, 180, 0.2) 40%, transparent 70%);
+            top: 70%;
+            right: 25%;
+            animation-delay: -3s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 30px) scale(1.02); }
+        }
+
+        /* Grid pattern overlay */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Noise texture */
+        .bg-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: -1;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: particleFloat 15s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; top: 80%; animation-delay: -2s; }
+        .particle:nth-child(3) { left: 30%; top: 40%; animation-delay: -4s; }
+        .particle:nth-child(4) { left: 50%; top: 60%; animation-delay: -6s; }
+        .particle:nth-child(5) { left: 70%; top: 30%; animation-delay: -8s; }
+        .particle:nth-child(6) { left: 80%; top: 70%; animation-delay: -10s; }
+        .particle:nth-child(7) { left: 90%; top: 50%; animation-delay: -12s; }
+        .particle:nth-child(8) { left: 60%; top: 10%; animation-delay: -14s; }
+
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0) translateX(0); 
+                opacity: 0.4;
+            }
+            25% { 
+                transform: translateY(-30px) translateX(10px); 
+                opacity: 0.6;
+            }
+            50% { 
+                transform: translateY(-10px) translateX(-10px); 
+                opacity: 0.3;
+            }
+            75% { 
+                transform: translateY(-40px) translateX(5px); 
+                opacity: 0.5;
+            }
+        }
+
+        /* Glass morphism base */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
             padding: 60px 20px;
+            position: relative;
+            z-index: 1;
         }
 
         header {
@@ -44,26 +228,57 @@
             width: 140px;
             height: 140px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(139, 124, 184, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, var(--primary-light), var(--primary), var(--primary-dark));
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 25px;
             font-size: 48px;
             color: white;
-            box-shadow: 0 8px 30px rgba(139, 168, 183, 0.3);
+            box-shadow: 
+                0 15px 45px rgba(139, 124, 184, 0.4),
+                0 4px 15px rgba(0, 0, 0, 0.2),
+                inset 0 2px 10px rgba(255,255,255,0.3);
+            position: relative;
+            transition: transform 0.4s ease;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent, rgba(255,255,255,0.1));
+            z-index: -1;
+            animation: avatarGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarGlow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .avatar:hover {
+            transform: scale(1.08) rotate(3deg);
         }
 
         h1 {
-            font-size: 32px;
+            font-size: 36px;
             font-weight: 600;
             margin-bottom: 8px;
-            color: var(--text);
+            color: white;
+            text-shadow: 0 2px 20px rgba(139, 124, 184, 0.5);
+            letter-spacing: 2px;
         }
 
         .tagline {
-            color: var(--text-light);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 16px;
+            font-weight: 300;
         }
 
         .info-grid {
@@ -74,65 +289,248 @@
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 16px;
+            border-radius: 24px;
             padding: 28px;
-            border: 1px solid var(--primary-light);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(139, 168, 183, 0.2);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 60px rgba(139, 124, 184, 0.25),
+                0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 1;
         }
 
         .card h3 {
-            font-size: 14px;
+            font-size: 13px;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--primary-dark);
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.6);
             margin-bottom: 12px;
+            font-weight: 500;
         }
 
         .card p {
-            font-size: 18px;
-            color: var(--text);
+            font-size: 20px;
+            color: white;
+            font-weight: 500;
         }
 
         .interest-section {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 35px;
-            border: 1px solid var(--primary-light);
+            border-radius: 24px;
+            padding: 40px 35px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interest-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(139, 124, 184, 0.1), transparent, rgba(126, 184, 201, 0.1), transparent);
+            animation: rotate 15s linear infinite;
+        }
+
+        .interest-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .interest-section h2 {
-            font-size: 22px;
+            font-size: 24px;
             margin-bottom: 20px;
-            color: var(--text);
+            color: white;
+            font-weight: 500;
         }
 
         .interest-icon {
-            font-size: 42px;
+            font-size: 48px;
             margin-bottom: 15px;
+            display: inline-block;
+            animation: heartbeat 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 15px rgba(139, 124, 184, 0.5));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
         }
 
         .interest-section p {
-            color: var(--text-light);
+            color: rgba(255, 255, 255, 0.7);
             max-width: 500px;
             margin: 0 auto;
+            font-size: 16px;
+        }
+
+        /* Hobbies grid */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .hobby-card {
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hobby-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(139, 124, 184, 0.3);
+        }
+
+        .hobby-card:hover::after {
+            opacity: 1;
+        }
+
+        .hobby-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hobby-icon {
+            font-size: 42px;
+            margin-bottom: 16px;
+            display: inline-block;
+            filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.2));
+        }
+
+        .hobby-card h3 {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .hobby-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+
+        .hobby-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover .hobby-tag {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
         }
 
         .footer {
             text-align: center;
             margin-top: 50px;
-            color: var(--text-light);
+            color: rgba(255, 255, 255, 0.5);
             font-size: 14px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '✦';
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
 <body>
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+    <div class="orb orb-6"></div>
+    <div class="bg-pattern"></div>
+    <div class="bg-noise"></div>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
     <div class="container">
         <header>
             <div class="avatar">CL</div>
@@ -141,24 +539,59 @@
         </header>
 
         <div class="info-grid">
-            <div class="card">
+            <div class="card glass">
                 <h3>年级</h3>
                 <p>高二</p>
             </div>
-            <div class="card">
+            <div class="card glass">
                 <h3>学术体系</h3>
                 <p>ALEVEL</p>
             </div>
-            <div class="card">
+            <div class="card glass">
                 <h3>学校</h3>
                 <p>北京RDFZ ICC</p>
             </div>
         </div>
 
-        <div class="interest-section">
+        <div class="interest-section glass">
             <div class="interest-icon">🏥</div>
             <h2>医学兴趣</h2>
             <p>对医学领域充满热情，正在探索人体科学的奥秘</p>
+        </div>
+
+        <div class="info-grid" style="margin-top: 40px;">
+            <div class="hobby-card glass">
+                <div class="hobby-icon">🏀</div>
+                <h3>球类运动</h3>
+                <p>享受运动带来的活力与激情</p>
+                <div class="hobby-tags">
+                    <span class="hobby-tag">🏀 篮球</span>
+                    <span class="hobby-tag">🏸 羽毛球</span>
+                    <span class="hobby-tag">🏓 乒乓球</span>
+                    <span class="hobby-tag">⚽ 足球</span>
+                </div>
+            </div>
+            <div class="hobby-card glass">
+                <div class="hobby-icon">📷</div>
+                <h3>摄影</h3>
+                <p>用镜头捕捉生活中的美好瞬间</p>
+                <div class="hobby-tags">
+                    <span class="hobby-tag">风景</span>
+                    <span class="hobby-tag">人文</span>
+                    <span class="hobby-tag">街拍</span>
+                </div>
+            </div>
+            <div class="hobby-card glass">
+                <div class="hobby-icon">🐾</div>
+                <h3>小动物们</h3>
+                <p>喜欢各种毛茸茸的小生命</p>
+                <div class="hobby-tags">
+                    <span class="hobby-tag">🐱 猫咪</span>
+                    <span class="hobby-tag">🐶 狗狗</span>
+                    <span class="hobby-tag">🐰 兔子</span>
+                    <span class="hobby-tag">🦜 小鸟</span>
+                </div>
+            </div>
         </div>
 
         <div class="footer">
